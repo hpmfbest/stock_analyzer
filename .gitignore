@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS
+.DS_Store
+
+# virtual environments
+.venv/
+.venv-sh/
+
+# logs / temp
+*.log
+*.tmp
+
+# runtime cache
+memory/realtime_fund_*.json

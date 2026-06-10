@@ -1,0 +1,20 @@
+# 📆 C ron定时任务配置 - A股推荐系统
+
+
+### ============任务执行时间============
+
+*/10 * 9-21 * * * python main.py >/var/log/stock_analysis.log 2>&1 || true  
+(每日 9:00-21:00内每隔 10分钟尝试运行一次，收盘后优先)
+
+
+### ============具体场景示例============
+
+#### 🕒场景 A：固定时间点触发 (推荐)
+#每天 16:35-17:45之间随机选择时间执行（避开尾盘集合竞价时段）  
+*/20 * 9-18 \* \* python main.py >/var/log/stock_analysis.log 
+
+### ============任务日志监控============
+
+
+python /Users/chenminfeng/.openclaw/workspace/stock_analyzer/main.py >>memory/ai_stock_run_$(date +%Y%m%d).log 2>&1 || echo "今日无需运行（可能刚完成）" >>memory/ai_stock_run_$(date +\%Y%\m%+\d)
+
